@@ -1,114 +1,168 @@
-# LlamaIndex RAG System with Azure OpenAI
+# LlamaIndex RAG System
 
-A complete Retrieval-Augmented Generation (RAG) system using LlamaIndex and Azure OpenAI for intelligent document querying.
+A powerful Retrieval-Augmented Generation (RAG) system built with LlamaIndex and OpenAI that enables intelligent document querying through natural language.
 
-## Prerequisites
+## 🚀 Features
 
-- Python 3.8+
-- Azure OpenAI account with deployed models:
+- **Smart Document Analysis**: Upload any text documents and get AI-powered insights
+- **Natural Language Queries**: Ask questions in plain English about your documents
+- **OpenAI Integration**: Powered by GPT-4o and text-embedding-ada-002
+- **Automatic Document Processing**: Supports multiple file formats with intelligent chunking
+- **Interactive CLI**: User-friendly command-line interface
+- **Rate Limit Protection**: Built-in handling for API rate limits
+- **Secure Configuration**: Environment-based API key management
+
+## 📋 Prerequisites
+
+- Python 3.8 or higher
+- OpenAI API account with access to:
   - GPT-4o (or GPT-3.5-turbo)
-  - text-embedding-ada-002
+  - text-embedding-ada-002 embedding model
 
-## Setup Instructions
+## 🛠️ Installation
 
-### 1. Clone and Navigate
+### 1. Clone the Repository
 ```bash
-cd Lamaindex
+git clone <repository-url>
+cd Lamaindex-Copy
 ```
 
-### 2. Create Virtual Environment
+### 2. Set Up Virtual Environment
 ```bash
+# Create virtual environment
 python -m venv venv
-```
 
-### 3. Activate Virtual Environment
-**Windows:**
-```bash
+# Activate virtual environment
+# Windows:
 venv\Scripts\activate
-```
-**macOS/Linux:**
-```bash
+# macOS/Linux:
 source venv/bin/activate
 ```
 
-### 4. Install Dependencies
+### 3. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure Environment Variables
-Create a `.env` file with your Azure OpenAI credentials:
+### 4. Configure OpenAI API Key
+Create a `.env` file in the project root:
 ```env
-OPENAI_API_KEY=your_azure_openai_api_key
-AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com/
-AZURE_OPENAI_API_VERSION=2024-02-15-preview
+OPENAI_API_KEY=your_openai_api_key_here
 ```
 
-### 6. Add Your Documents
-- Place your documents (PDF, TXT, etc.) in the `data/` folder
-- If no documents are provided, a sample document will be created automatically
+> **Note**: Get your API key from [OpenAI Platform](https://platform.openai.com/api-keys)
 
-## Usage
+### 5. Add Your Documents
+- Create a `data/` folder in the project root
+- Place your documents (TXT, PDF, etc.) in the `data/` folder
+- If no documents are added, a sample document will be created automatically
 
-### Run the Application
+## 🎯 Usage
+
+### Start the Application
 ```bash
 python main.py
 ```
 
-### Expected Output
+### Interactive Session Example
 ```
-Creating index... (this may take a moment due to rate limits)
-[Your document analysis and response will appear here]
+🤖 RAG System Ready! Ask questions about your documents.
+Type 'quit' or 'exit' to stop.
+
+❓ Your question: What is the main topic of this document?
+💡 Answer: The document discusses LlamaIndex RAG System implementation...
+
+❓ Your question: How does vector embedding work?
+💡 Answer: Vector embeddings convert text into numerical representations...
+
+❓ Your question: quit
+Goodbye!
 ```
 
-## Troubleshooting
+### Available Commands
+- Ask any question about your documents
+- Type `quit`, `exit`, or `q` to stop
+- Press Enter to skip a question
 
-### Rate Limit Error (429)
-If you encounter rate limit errors:
-- Wait 60 seconds and try again
-- Consider upgrading your Azure OpenAI pricing tier
-- The application includes automatic rate limiting to minimize this issue
+## 📁 Project Structure
+```
+Lamaindex-Copy/
+├── main.py              # Main application entry point
+├── requirements.txt     # Python dependencies
+├── .env                 # OpenAI API key (create this)
+├── .env.example         # Environment template
+├── .gitignore          # Git ignore rules
+├── data/               # Your documents folder
+│   └── sample.txt      # Auto-generated sample (if no docs)
+└── README.md           # This documentation
+```
 
-### Missing Dependencies
+## 🔧 Configuration
+
+### Environment Variables
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `OPENAI_API_KEY` | Your OpenAI API key | Yes |
+
+### Model Configuration
+- **LLM**: GPT-4o (configurable in main.py)
+- **Embeddings**: text-embedding-ada-002
+- **Chunk Size**: 256 tokens with 20 token overlap
+- **Similarity Search**: Top 3 most relevant chunks
+
+## 🚨 Troubleshooting
+
+### Common Issues
+
+**Rate Limit Errors (429)**
+```
+Rate limit reached. Please wait 60 seconds and try again.
+```
+- Wait 60 seconds before retrying
+- Consider upgrading your OpenAI plan
+- The app includes automatic rate limiting
+
+**Missing Dependencies**
 ```bash
 pip install -r requirements.txt
 ```
 
-### Environment Variables Not Found
-Ensure your `.env` file is in the project root with correct Azure OpenAI credentials.
+**API Key Issues**
+- Ensure `.env` file exists in project root
+- Verify your OpenAI API key is valid
+- Check your OpenAI account has sufficient credits
 
-## Project Structure
-```
-Lamaindex/
-├── main.py              # Main RAG application
-├── requirements.txt     # Python dependencies
-├── .env                # Azure OpenAI credentials
-├── data/               # Your documents folder
-└── README.md           # This file
-```
+**No Documents Found**
+- Add documents to the `data/` folder
+- Supported formats: TXT, PDF, and other text files
+- A sample document will be created if folder is empty
 
-## Features
+## 🔒 Security
 
-- **Azure OpenAI Integration**: Uses GPT-4o for responses and Ada-002 for embeddings
-- **Rate Limit Handling**: Automatic delays and error handling
-- **Document Processing**: Supports multiple file formats
-- **Intelligent Querying**: Ask questions about your documents
-- **Easy Setup**: Simple configuration and usage
+- API keys are stored in `.env` file (excluded from git)
+- Use `.env.example` as a template
+- Never commit real API keys to version control
 
-## Quick Start Example
+## 🤝 Contributing
 
-1. **Setup environment:**
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
-2. **Add credentials to .env file**
+## 📄 License
 
-3. **Run:**
-   ```bash
-   python main.py
-   ```
+This project is open source. Please check the license file for details.
 
-4. **Success!** Your RAG system will analyze documents and provide intelligent responses.
+## 🆘 Support
+
+If you encounter issues:
+1. Check the troubleshooting section
+2. Verify your OpenAI API key and credits
+3. Ensure all dependencies are installed
+4. Check the console output for specific error messages
+
+---
+
+**Built with ❤️ using LlamaIndex and OpenAI**
