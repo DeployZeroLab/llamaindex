@@ -1,0 +1,4 @@
+llama-index-core
+llama-index-llms-azure-openai
+llama-index-embeddings-azure-openai
+python-dotenv
